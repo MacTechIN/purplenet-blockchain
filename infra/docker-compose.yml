@@ -1,0 +1,22 @@
+# 로컬 개발 환경 (M0). Besu 단독 운영망 구성은 M2에서 추가한다(ADR 0001).
+# 실행: docker compose -f infra/docker-compose.yml up -d
+services:
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:latest
+    entrypoint: ["anvil", "--host", "0.0.0.0", "--chain-id", "31337"]
+    ports:
+      - "127.0.0.1:8545:8545"
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: purplenet
+      POSTGRES_PASSWORD: purplenet-dev-only
+      POSTGRES_DB: purplenet
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

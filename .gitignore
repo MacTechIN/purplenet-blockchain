@@ -1,0 +1,17 @@
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+# 환경변수·키
+.env
+.env.*
+!.env.example
+*.key
+# 편집기·OS
+.idea/
+.vscode/
+.DS_Store
+# Python
+__pycache__/
+# 대화 기록(전역 Stop 훅이 관리). 공개 저장소에 올리지 않는다.
+history.md

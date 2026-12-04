@@ -1,0 +1,48 @@
+# 스마트컨트랙트 CI: 포맷, 빌드, 테스트(퍼즈 포함), Slither 정적 분석
+# Action 버전: checkout은 커밋 SHA로 고정했다. 나머지는 원격 저장소를 만든 뒤 SHA로 고정한다(research/06 §9.3).
+name: contracts
+
+on:
+  pull_request:
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+  push:
+    branches: [main]
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    env:
+      FOUNDRY_PROFILE: ci
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: forge --version
+      - run: forge fmt --check
+      - run: forge build --sizes
+      - run: forge test -vvv
+
+  slither:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      # Slither는 AGPL-3.0이다. CI에서 실행만 하고 배포물에는 넣지 않는다(ADR 0004).
+      - run: python3 -m pip install --user slither-analyzer==0.11.6
+      - run: slither . --config-file slither.config.json --fail-low
