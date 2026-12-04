@@ -57,6 +57,8 @@ contract AnchorRegistry is AccessControl {
     }
 
     function getBatch(uint256 batchId) public view returns (Batch memory) {
+        // Batch에 anchoredAt이 들어 있어 Slither가 오탐한다. 이 비교는 배치 번호 범위만 확인한다.
+        // slither-disable-next-line timestamp
         if (batchId == 0 || batchId > _batches.length) revert UnknownBatch(batchId);
         return _batches[batchId - 1];
     }

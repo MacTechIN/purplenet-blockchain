@@ -4,7 +4,5 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  - package-ecosystem: gitsubmodule
-    directory: /
-    schedule:
-      interval: weekly
+# 서브모듈(OpenZeppelin, forge-std)은 Dependabot이 브랜치 최신 커밋(미출시 코드)을 제안하므로 제외한다.
+# 출시 태그를 확인한 뒤 직접 올린다: cd contracts && forge install OpenZeppelin/openzeppelin-contracts@vX.Y.Z
