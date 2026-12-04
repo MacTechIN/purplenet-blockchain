@@ -11,7 +11,8 @@
 ## 진행 현황
 
 - 2026-12-03 M0 진행 중. 완료된 것: git 저장소, Apache-2.0 LICENSE, Foundry 프로젝트(OZ v5.4.0), `AnchorRegistry`(M1의 첫 부품)와 테스트 7개(퍼즈 포함) 통과, Slither 0건, CI 워크플로 3개(contracts·security·scorecard), Dependabot, 카드번호 검사 스크립트, 로컬 docker-compose(anvil·postgres), anvil 배포 확인.
-- 남은 것: 원격 저장소(GitHub) 생성과 첫 커밋, CI 실제 실행 확인, Action 버전 SHA 고정, ADR 0001~0004 검토.
+- 2026-12-04 공개 저장소 https://github.com/MacTechIN/purplenet-blockchain 생성. CI 3개(contracts·security·scorecard) 모두 통과.
+- 남은 것: checkout 외 Action의 SHA 고정, 브랜치 보호 규칙 설정, ADR 0001~0004 검토.
 
 ## 2. 단계 (M0 ~ M6)
 
