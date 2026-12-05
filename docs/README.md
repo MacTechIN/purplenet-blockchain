@@ -20,6 +20,8 @@
 | [`03-crowdfunding.md`](research/03-crowdfunding.md) | 3. 크라우드 펀딩 | 비증권 후원형, All-or-Nothing 에스크로와 마일스톤. 증권형은 2027 토큰증권 제도 이후 |
 | [`04-marketplace.md`](research/04-marketplace.md) | 4. 마켓플레이스 | 하이브리드(커머스 백엔드와 온체인 정산). 주문별 Safe 2-of-3 에스크로. 보안 도구 검증 레인 |
 | [`05-p2p-nat-routing.md`](research/05-p2p-nat-routing.md) | 5. 로컬 IP 노드의 라우팅 | 발견과 NAT 통과가 핵심이다. libp2p hole punching 성공률 70%, 병목은 릴레이 공급. 실험 계획 E0~E7 |
+| [`07-nat-friendly-chains.md`](research/07-nat-friendly-chains.md) | 5. 보충: NAT 친화 체인 | 공인 노드가 전혀 필요 없는 체인은 없다. libp2p 체인 대부분이 hole punching을 끈다. 추천은 Besu + 오버레이(Nebula/Headscale, VPS 1~2대) |
+| [`08-overlay-test-results.md`](research/08-overlay-test-results.md) | 5. 보충: A·B안 시험 결과 | 두 안 모두 NAT 뒤 4대로 합의 성공(E-1). B는 실제 기기(외부망 포함)로 54분 검증. 시뮬레이션 Linux NAT에서는 둘 다 중계 경유 → A는 릴레이 VPS 2대가 필수. A 실제 시험은 VPS 준비 후 |
 | [`06-security-ai-tooling.md`](research/06-security-ai-tooling.md) | 공통 | Foundry·Slither·Medusa·Halmos, HF 데이터셋, LLM 감사 논문, 키 관리, 라이선스·CI |
 
 ## 자료를 읽을 때 주의할 점
